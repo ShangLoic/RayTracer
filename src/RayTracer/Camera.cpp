@@ -7,6 +7,10 @@
 
 #include "Camera.hpp"
 
+namespace {
+    constexpr double RAYTRACER_PI = 3.14159265358979323846;
+}
+
 RayTracer::Camera::Camera() {
     _origin = DEFAULT_CAMERA_ORIGIN;
     _resolution = DEFAULT_CAMERA_RESOLUTION;
@@ -18,7 +22,7 @@ RayTracer::Camera::Camera() {
 
     double d = 1.0;
     double aspectRatio = _resolution.first / _resolution.second;
-    double fovRad = (_fieldOfView * M_PI) / 180.0;
+    double fovRad = (_fieldOfView * RAYTRACER_PI) / 180.0;
     double halfHeight = tan(fovRad / 2.0) * d;
     double halfWidth = halfHeight * aspectRatio;
 
@@ -40,7 +44,7 @@ RayTracer::Camera::Camera(Math::Point3D origin, std::pair<double, double> resolu
     _vectorW = vectorW;
 
     double distanceToScreen = 1.0;
-    double fieldOfViewRadians = _fieldOfView * M_PI / 180.0;
+    double fieldOfViewRadians = _fieldOfView * RAYTRACER_PI / 180.0;
     double screenHeight = 2.0 * distanceToScreen * tan(fieldOfViewRadians / 2.0);
     double screenWidth = screenHeight * (_resolution.first / _resolution.second);
 

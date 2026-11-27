@@ -495,9 +495,28 @@ void Utils::Parser::openfile(std::string fileName)
 
     // Debug éventuel...
 
+    // fillCamera(&cfg);
+    // initLights(&cfg);
+    // initPrimitives(&cfg);
+    // initobj(&cfg);
+    // initOtherScene(&cfg);
+    std::cerr << "[DEBUG][Parser] Before fillCamera" << std::endl;
     fillCamera(&cfg);
+    std::cerr << "[DEBUG][Parser] After fillCamera" << std::endl;
+
+    std::cerr << "[DEBUG][Parser] Before initLights" << std::endl;
     initLights(&cfg);
+    std::cerr << "[DEBUG][Parser] After initLights" << std::endl;
+
+    std::cerr << "[DEBUG][Parser] Before initPrimitives" << std::endl;
     initPrimitives(&cfg);
+    std::cerr << "[DEBUG][Parser] After initPrimitives" << std::endl;
+
+    std::cerr << "[DEBUG][Parser] Before initobj" << std::endl;
     initobj(&cfg);
+    std::cerr << "[DEBUG][Parser] After initobj" << std::endl;
+
+    std::cerr << "[DEBUG][Parser] Before initOtherScene" << std::endl;
     initOtherScene(&cfg);
+    std::cerr << "[DEBUG][Parser] After initOtherScene" << std::endl;
 }

@@ -6,6 +6,9 @@
 */
 
 #pragma once
+
+#include <utility>
+
 #include "../Math/Point3D/Point3D.hpp"
 #include "Ray.hpp"
 

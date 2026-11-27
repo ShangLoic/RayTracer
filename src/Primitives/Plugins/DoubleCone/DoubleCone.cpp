@@ -148,8 +148,8 @@ BoundingBox Primitive::DoubleCone::getBoundingBox()
 extern "C"
 {
     RAYTRACER_PLUGIN_EXPORT
-    std::unique_ptr<Primitive::IPrimitive> create_DoubleCone()
+    Primitive::IPrimitive *create_DoubleCone()
     {
-        return std::make_unique<Primitive::DoubleCone>();
+        return new Primitive::DoubleCone();
     }
 }

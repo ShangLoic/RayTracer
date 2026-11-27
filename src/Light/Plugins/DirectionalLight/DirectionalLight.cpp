@@ -140,8 +140,8 @@ Color Light::DirectionalLight::calculateColor(DataHits dataHit, std::unique_ptr<
 extern "C"
 {
     RAYTRACER_PLUGIN_EXPORT
-    std::unique_ptr<Light::ILight> create_DirectionalLight()
+    Light::ILight *create_DirectionalLight()
     {
-        return std::make_unique<Light::DirectionalLight>();
+        return new Light::DirectionalLight();
     }
 }

@@ -93,8 +93,8 @@ BoundingBox Primitive::Disk::getBoundingBox()
 extern "C"
 {
     RAYTRACER_PLUGIN_EXPORT
-    std::unique_ptr<Primitive::IPrimitive> create_Disk()
+    Primitive::IPrimitive *create_Disk()
     {
-        return std::make_unique<Primitive::Disk>();
+        return new Primitive::Disk();
     }
 }

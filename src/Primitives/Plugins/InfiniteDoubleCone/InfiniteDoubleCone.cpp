@@ -115,8 +115,8 @@ BoundingBox Primitive::InfiniteDoubleCone::getBoundingBox()
 extern "C"
 {
     RAYTRACER_PLUGIN_EXPORT
-    std::unique_ptr<Primitive::IPrimitive> create_InfiniteDoubleCone()
+    Primitive::IPrimitive *create_InfiniteDoubleCone()
     {
-        return std::make_unique<Primitive::InfiniteDoubleCone>();
+        return new Primitive::InfiniteDoubleCone();
     }
 }

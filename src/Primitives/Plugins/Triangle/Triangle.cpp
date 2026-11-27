@@ -70,9 +70,11 @@ BoundingBox Primitive::Triangle::getBoundingBox()
 }
 
 
-extern "C" {
+extern "C"
+{
     RAYTRACER_PLUGIN_EXPORT
-    std::unique_ptr<Primitive::IPrimitive> create_Triangle() {
-        return std::make_unique<Primitive::Triangle>();
+    Primitive::IPrimitive *create_Triangle()
+    {
+        return new Primitive::Triangle();
     }
 }

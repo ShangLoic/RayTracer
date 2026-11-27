@@ -43,3 +43,7 @@
 *.ppm
 *.png
 output/
+
+/build-windows/
+/vcpkg_installed/
+checkpoint.md

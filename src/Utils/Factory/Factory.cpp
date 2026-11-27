@@ -50,9 +50,21 @@ namespace
 #endif
 
 Factory::Factory() {
+    std::cerr << "[DEBUG] Factory constructor started" << std::endl;
+
+    std::cerr << "[DEBUG] Loading lights" << std::endl;
     loadLights();
+    std::cerr << "[DEBUG] Lights loaded" << std::endl;
+
+    std::cerr << "[DEBUG] Loading primitives" << std::endl;
     loadPrimitives();
+    std::cerr << "[DEBUG] Primitives loaded" << std::endl;
+
+    std::cerr << "[DEBUG] Loading scenes" << std::endl;
     loadScenes();
+    std::cerr << "[DEBUG] Scenes loaded" << std::endl;
+
+    std::cerr << "[DEBUG] Factory constructor completed" << std::endl;
 }
 
 std::unique_ptr<Primitive::IPrimitive> Factory::createPrimitive(const std::string& name) {
@@ -85,8 +97,11 @@ void Factory::loadPrimitives()
 
             std::string creator = "create_" + pluginName;
 
-            using func_t = std::unique_ptr<Primitive::IPrimitive>(*)();
-            func_t Func = _libso.getFuncFromLibso<func_t>(creator);
+            using func_t = Primitive::IPrimitive *(*)();
+            func_t Func = _libso.tryGetFuncFromLibso<func_t>(creator);
+
+            if (!Func)
+                continue;
 
             _primitivesCreator[pluginName] = Func;
         }
@@ -97,10 +112,11 @@ void Factory::loadPrimitives()
 }
 
 
+
 void Factory::loadLights()
 {
     std::filesystem::path myPath =
-    executableDirectory() / "plugins" / "lights";
+        executableDirectory() / "plugins" / "lights";
 
     try {
         for (const auto& entry : std::filesystem::directory_iterator(myPath)) {
@@ -115,8 +131,11 @@ void Factory::loadLights()
 
             std::string creator = "create_" + pluginName;
 
-            using func_t = std::unique_ptr<Light::ILight>(*)();
-            func_t Func = _libso.getFuncFromLibso<func_t>(creator);
+            using func_t = Light::ILight *(*)();
+            func_t Func = _libso.tryGetFuncFromLibso<func_t>(creator);
+
+            if (!Func)
+                continue;
 
             _lightsCreator[pluginName] = Func;
         }
@@ -130,7 +149,7 @@ void Factory::loadLights()
 void Factory::loadScenes()
 {
     std::filesystem::path myPath =
-    executableDirectory() / "plugins" / "scenes";
+        executableDirectory() / "plugins" / "scenes";
 
     try {
         for (const auto& entry : std::filesystem::directory_iterator(myPath)) {
@@ -145,8 +164,11 @@ void Factory::loadScenes()
 
             std::string creator = "create_" + pluginName;
 
-            using func_t = std::unique_ptr<IScene>(*)();
-            func_t Func = _libso.getFuncFromLibso<func_t>(creator);
+            using func_t = IScene *(*)();
+            func_t Func = _libso.tryGetFuncFromLibso<func_t>(creator);
+
+            if (!Func)
+                continue;
 
             _scenesCreator[pluginName] = Func;
         }

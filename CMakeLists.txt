@@ -12,31 +12,31 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+
 # =========================
 # Dependencies
 # =========================
 
 if(WIN32)
 
-    # Windows: dependencies provided through CMake packages
-    find_package(SFML 2.6 COMPONENTS graphics window system REQUIRED)
-    find_package(libconfig++ CONFIG REQUIRED)
+    find_package(SFML 2.6 COMPONENTS graphics window system audio REQUIRED)
+    find_package(libconfig CONFIG REQUIRED)
 
     add_library(raytracer_sfml INTERFACE)
     target_link_libraries(raytracer_sfml INTERFACE
         sfml-graphics
         sfml-window
         sfml-system
+        sfml-audio
     )
 
     add_library(raytracer_libconfig INTERFACE)
     target_link_libraries(raytracer_libconfig INTERFACE
-        libconfig++
+        libconfig::libconfig++
     )
 
 else()
 
-    # Linux: dependencies provided through pkg-config
     find_package(PkgConfig REQUIRED)
 
     pkg_check_modules(LIBCONFIG REQUIRED IMPORTED_TARGET libconfig++)
@@ -45,6 +45,7 @@ else()
         sfml-graphics
         sfml-window
         sfml-system
+        sfml-audio
     )
 
     add_library(raytracer_sfml INTERFACE)
@@ -142,6 +143,7 @@ target_include_directories(raytracer_scene PUBLIC
 target_link_libraries(raytracer_scene PUBLIC
     raytracer_primitives
     raytracer_lights
+    raytracer_sfml
 )
 
 # =========================
@@ -221,6 +223,7 @@ target_include_directories(raytracer_objloader PUBLIC
 
 target_link_libraries(raytracer_objloader PUBLIC
     raytracer_primitives
+    raytracer_libconfig
 )
 
 # =========================
@@ -291,8 +294,8 @@ function(add_raytracer_plugin plugin_name plugin_category plugin_output_name plu
         PREFIX ""
         OUTPUT_NAME "${plugin_output_name}"
 
-        LIBRARY_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/plugins/${plugin_category}"
-        RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/plugins/${plugin_category}"
+        LIBRARY_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/$<CONFIG>/plugins/${plugin_category}"
+        RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/$<CONFIG>/plugins/${plugin_category}"
     )
 
 endfunction()
@@ -393,12 +396,12 @@ add_library(plugin_scene MODULE
     src/BVH/BoundingBox/BoundingBox.cpp
 )
 
-set_target_properties(plugin_scene PROPERTIES
+set_target_properties(${plugin_name} PROPERTIES
     PREFIX ""
-    OUTPUT_NAME "Scene"
+    OUTPUT_NAME "${plugin_output_name}"
 
-    LIBRARY_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/plugins/scenes"
-    RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/plugins/scenes"
+    LIBRARY_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/$<CONFIG>/plugins/${plugin_category}"
+    RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/$<CONFIG>/plugins/${plugin_category}"
 )
 
 target_include_directories(plugin_scene PRIVATE

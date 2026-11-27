@@ -32,8 +32,8 @@ Color Light::AmbientLight::calculateColor(DataHits dataHit, std::unique_ptr<BVHN
 extern "C"
 {
     RAYTRACER_PLUGIN_EXPORT
-    std::unique_ptr<Light::ILight> create_AmbientLight()
+    Light::ILight *create_AmbientLight()
     {
-        return std::make_unique<Light::AmbientLight>();
+        return new Light::AmbientLight();
     }
 }

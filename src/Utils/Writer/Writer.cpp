@@ -6,6 +6,7 @@
 */
 
 #include "Writer.hpp"
+#include <string>
 
 void Utils::Writer::writeHelp() {
     std::cout << "USAGE: ./raytracer <SCENE_FILE>" << std::endl;

@@ -8,6 +8,10 @@
 #include "Scene.hpp"
 #include "Utils/Platform/Platform.hpp"
 
+namespace {
+    constexpr double RAYTRACER_PI = 3.14159265358979323846;
+}
+
 Scene::Scene() {
     _graph = std::make_unique<BVHNode>();
 }
@@ -397,7 +401,7 @@ void Scene::rotateCamera(Math::Rotation3D rotation) {
     newVectorW = newVectorW.normalize();
 
     double aspectRatio = static_cast<double>(_camera.getResolution().first) / _camera.getResolution().second;
-    double fovRad = (_camera.getFieldOfView() * M_PI) / 180.0;
+    double fovRad = (_camera.getFieldOfView() * RAYTRACER_PI) / 180.0;
     double distance = 1.0;
     double halfHeight = tan(fovRad / 2.0) * distance;
     double halfWidth = halfHeight * aspectRatio;
@@ -484,8 +488,8 @@ void Scene::run(std::string filename)
 extern "C"
 {
     RAYTRACER_PLUGIN_EXPORT
-    std::unique_ptr<IScene> create_Scene()
+    IScene *create_Scene()
     {
-        return std::make_unique<Scene>();
+        return new Scene();
     }
 }

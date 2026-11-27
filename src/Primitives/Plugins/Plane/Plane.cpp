@@ -92,8 +92,8 @@ BoundingBox Primitive::Plane::getBoundingBox()
 extern "C"
 {
     RAYTRACER_PLUGIN_EXPORT
-    std::unique_ptr<Primitive::IPrimitive> create_Plane()
+    Primitive::IPrimitive *create_Plane()
     {
-        return std::make_unique<Primitive::Plane>();
+        return new Primitive::Plane();
     }
 }

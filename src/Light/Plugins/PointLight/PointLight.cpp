@@ -145,8 +145,9 @@ Color Light::PointLight::calculateColor(DataHits dataHit, std::unique_ptr<BVHNod
 extern "C"
 {
     RAYTRACER_PLUGIN_EXPORT
-    std::unique_ptr<Light::ILight> create_PointLight()
+    Light::ILight *create_PointLight()
     {
-        return std::make_unique<Light::PointLight>();
+        return new Light::PointLight();
     }
 }
+

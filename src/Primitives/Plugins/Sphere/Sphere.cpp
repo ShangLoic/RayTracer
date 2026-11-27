@@ -82,8 +82,8 @@ BoundingBox Primitive::Sphere::getBoundingBox()
 extern "C"
 {
     RAYTRACER_PLUGIN_EXPORT
-    std::unique_ptr<Primitive::IPrimitive> create_Sphere()
+    Primitive::IPrimitive *create_Sphere()
     {
-        return std::make_unique<Primitive::Sphere>();
+        return new Primitive::Sphere();
     }
 }

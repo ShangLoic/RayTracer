@@ -143,8 +143,8 @@ BoundingBox Primitive::Cylinder::getBoundingBox()
 extern "C"
 {
     RAYTRACER_PLUGIN_EXPORT
-    std::unique_ptr<Primitive::IPrimitive> create_Cylinder()
+    Primitive::IPrimitive *create_Cylinder()
     {
-        return std::make_unique<Primitive::Cylinder>();
+        return new Primitive::Cylinder();
     }
 }

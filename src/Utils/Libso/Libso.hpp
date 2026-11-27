@@ -41,16 +41,26 @@ namespace Utils {
             int openLibso(std::string libso);
 
             template <typename Type>
-            Type getFuncFromLibso(std::string func) {
+            Type tryGetFuncFromLibso(const std::string &func) {
                 if (_handlers.empty()) {
                     throw LibsoError("No shared library has been loaded");
                 }
 
-#ifdef _WIN32
+            #ifdef _WIN32
                 auto symbol = GetProcAddress(_handlers.back(), func.c_str());
-#else
+            #else
                 auto symbol = dlsym(_handlers.back(), func.c_str());
-#endif
+            #endif
+
+                if (!symbol)
+                    return nullptr;
+
+                return reinterpret_cast<Type>(symbol);
+            }
+
+            template <typename Type>
+            Type getFuncFromLibso(const std::string &func) {
+                Type symbol = tryGetFuncFromLibso<Type>(func);
 
                 if (!symbol) {
                     throw LibsoError(
@@ -58,7 +68,7 @@ namespace Utils {
                     );
                 }
 
-                return reinterpret_cast<Type>(symbol);
+                return symbol;
             }
 
             template <typename Type>
