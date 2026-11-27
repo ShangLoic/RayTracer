@@ -1,0 +1,45 @@
+# Build directories
+/build/
+/bin/
+/lib/
+
+# Compiled Object files
+*.o
+*.obj
+
+# Precompiled headers
+*.gch
+*.pch
+
+# Libraries
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+
+# Executables
+/raytracer
+/src/raytracer
+
+# Plugins output (if compiled in root or plugins directory)
+/plugins/**/*.so
+/plugins/*.so
+
+# Documentation
+/html/
+/doc/html/
+/doc/latex/
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Raytracer output images (renders)
+*.ppm
+*.png
+output/

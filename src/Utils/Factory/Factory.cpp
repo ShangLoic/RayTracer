@@ -1,0 +1,157 @@
+/*
+** EPITECH PROJECT, 2025
+** raytracer
+** File description:
+** Factory
+*/
+
+#include "Factory.hpp"
+#include <stdexcept>
+
+namespace
+{
+    bool isPluginFile(const std::filesystem::path &path)
+    {
+#ifdef _WIN32
+        return path.extension() == ".dll";
+#else
+        return path.extension() == ".so";
+#endif
+    }
+
+    std::filesystem::path executableDirectory()
+    {
+#ifdef _WIN32
+        std::vector<wchar_t> buffer(32768);
+
+        DWORD length = GetModuleFileNameW(
+            nullptr,
+            buffer.data(),
+            static_cast<DWORD>(buffer.size())
+        );
+
+        if (length == 0 || length >= buffer.size())
+            throw std::runtime_error("Failed to retrieve executable path");
+
+        return std::filesystem::path(
+            std::wstring(buffer.data(), length)
+        ).parent_path();
+#else
+        return std::filesystem::read_symlink("/proc/self/exe").parent_path();
+#endif
+    }
+}
+
+#ifdef _WIN32
+    #ifndef NOMINMAX
+        #define NOMINMAX
+    #endif
+    #include <windows.h>
+#endif
+
+Factory::Factory() {
+    loadLights();
+    loadPrimitives();
+    loadScenes();
+}
+
+std::unique_ptr<Primitive::IPrimitive> Factory::createPrimitive(const std::string& name) {
+    return create<Primitive::IPrimitive>(name, _primitivesCreator);
+}
+
+std::unique_ptr<Light::ILight> Factory::createLight(const std::string& name) {
+    return create<Light::ILight>(name, _lightsCreator);
+}
+
+std::unique_ptr<IScene> Factory::createScene(const std::string& name) {
+    return create<IScene>(name, _scenesCreator);
+}
+
+void Factory::loadPrimitives()
+{
+    std::filesystem::path myPath =
+    executableDirectory() / "plugins" / "primitives";
+
+    try {
+        for (const auto& entry : std::filesystem::directory_iterator(myPath)) {
+            std::filesystem::path pluginPath = entry.path();
+
+            if (!entry.is_regular_file() || !isPluginFile(pluginPath))
+                continue;
+
+            std::string pluginName = pluginPath.stem().string();
+
+            _libso.openLibso(pluginPath.string());
+
+            std::string creator = "create_" + pluginName;
+
+            using func_t = std::unique_ptr<Primitive::IPrimitive>(*)();
+            func_t Func = _libso.getFuncFromLibso<func_t>(creator);
+
+            _primitivesCreator[pluginName] = Func;
+        }
+    } catch (const std::exception &e) {
+        std::cout << e.what() << std::endl;
+        throw Utils::Error(Utils::ErrorType::UNKNOWN);
+    }
+}
+
+
+void Factory::loadLights()
+{
+    std::filesystem::path myPath =
+    executableDirectory() / "plugins" / "lights";
+
+    try {
+        for (const auto& entry : std::filesystem::directory_iterator(myPath)) {
+            std::filesystem::path pluginPath = entry.path();
+
+            if (!entry.is_regular_file() || !isPluginFile(pluginPath))
+                continue;
+
+            std::string pluginName = pluginPath.stem().string();
+
+            _libso.openLibso(pluginPath.string());
+
+            std::string creator = "create_" + pluginName;
+
+            using func_t = std::unique_ptr<Light::ILight>(*)();
+            func_t Func = _libso.getFuncFromLibso<func_t>(creator);
+
+            _lightsCreator[pluginName] = Func;
+        }
+    } catch (const std::exception &e) {
+        std::cout << e.what() << std::endl;
+        throw Utils::Error(Utils::ErrorType::UNKNOWN);
+    }
+}
+
+
+void Factory::loadScenes()
+{
+    std::filesystem::path myPath =
+    executableDirectory() / "plugins" / "scenes";
+
+    try {
+        for (const auto& entry : std::filesystem::directory_iterator(myPath)) {
+            std::filesystem::path pluginPath = entry.path();
+
+            if (!entry.is_regular_file() || !isPluginFile(pluginPath))
+                continue;
+
+            std::string pluginName = pluginPath.stem().string();
+
+            _libso.openLibso(pluginPath.string());
+
+            std::string creator = "create_" + pluginName;
+
+            using func_t = std::unique_ptr<IScene>(*)();
+            func_t Func = _libso.getFuncFromLibso<func_t>(creator);
+
+            _scenesCreator[pluginName] = Func;
+        }
+    } catch (const std::exception &e) {
+        std::cout << e.what() << std::endl;
+        throw Utils::Error(Utils::ErrorType::UNKNOWN);
+    }
+}
