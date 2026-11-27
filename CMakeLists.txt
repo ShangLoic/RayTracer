@@ -396,12 +396,12 @@ add_library(plugin_scene MODULE
     src/BVH/BoundingBox/BoundingBox.cpp
 )
 
-set_target_properties(${plugin_name} PROPERTIES
+set_target_properties(plugin_scene PROPERTIES
     PREFIX ""
-    OUTPUT_NAME "${plugin_output_name}"
+    OUTPUT_NAME "Scene"
 
-    LIBRARY_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/$<CONFIG>/plugins/${plugin_category}"
-    RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/$<CONFIG>/plugins/${plugin_category}"
+    LIBRARY_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/$<CONFIG>/plugins/scenes"
+    RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/$<CONFIG>/plugins/scenes"
 )
 
 target_include_directories(plugin_scene PRIVATE
