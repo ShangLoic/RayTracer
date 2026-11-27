@@ -50,21 +50,21 @@ namespace
 #endif
 
 Factory::Factory() {
-    std::cerr << "[DEBUG] Factory constructor started" << std::endl;
+    // std::cerr << "[DEBUG] Factory constructor started" << std::endl;
 
-    std::cerr << "[DEBUG] Loading lights" << std::endl;
+    // std::cerr << "[DEBUG] Loading lights" << std::endl;
     loadLights();
-    std::cerr << "[DEBUG] Lights loaded" << std::endl;
+    // std::cerr << "[DEBUG] Lights loaded" << std::endl;
 
-    std::cerr << "[DEBUG] Loading primitives" << std::endl;
+    // std::cerr << "[DEBUG] Loading primitives" << std::endl;
     loadPrimitives();
-    std::cerr << "[DEBUG] Primitives loaded" << std::endl;
+    // std::cerr << "[DEBUG] Primitives loaded" << std::endl;
 
-    std::cerr << "[DEBUG] Loading scenes" << std::endl;
+    // std::cerr << "[DEBUG] Loading scenes" << std::endl;
     loadScenes();
-    std::cerr << "[DEBUG] Scenes loaded" << std::endl;
+    // std::cerr << "[DEBUG] Scenes loaded" << std::endl;
 
-    std::cerr << "[DEBUG] Factory constructor completed" << std::endl;
+    // std::cerr << "[DEBUG] Factory constructor completed" << std::endl;
 }
 
 std::unique_ptr<Primitive::IPrimitive> Factory::createPrimitive(const std::string& name) {
