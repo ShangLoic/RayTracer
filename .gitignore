@@ -1,5 +1,7 @@
 # Build directories
 /build/
+/build-vs/
+/build-windows/
 /bin/
 /lib/
 
@@ -44,6 +46,7 @@
 *.png
 output/
 
-/build-windows/
 /vcpkg_installed/
 checkpoint.md
+Team06_AAA_Src/
+Team06_AAA_Src.zip

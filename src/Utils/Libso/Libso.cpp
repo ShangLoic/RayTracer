@@ -36,7 +36,12 @@ int Utils::Libso::openLibso(std::string libso)
     LibraryHandle handle = LoadLibraryA(libso.c_str());
 
     if (!handle) {
-        throw LibsoError("Failed to load library: " + libso);
+        DWORD errorCode = GetLastError();
+
+        throw LibsoError(
+            "Failed to load library: " + libso +
+            " (Windows error: " + std::to_string(errorCode) + ")"
+        );
     }
 #else
     dlerror();

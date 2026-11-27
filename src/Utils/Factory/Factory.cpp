@@ -145,35 +145,54 @@ void Factory::loadLights()
     }
 }
 
-
 void Factory::loadScenes()
 {
     std::filesystem::path myPath =
         executableDirectory() / "plugins" / "scenes";
 
     try {
-        for (const auto& entry : std::filesystem::directory_iterator(myPath)) {
+        for (const auto& entry :
+            std::filesystem::directory_iterator(myPath)) {
+
             std::filesystem::path pluginPath = entry.path();
 
-            if (!entry.is_regular_file() || !isPluginFile(pluginPath))
+            if (!entry.is_regular_file() ||
+                !isPluginFile(pluginPath)) {
                 continue;
+            }
 
             std::string pluginName = pluginPath.stem().string();
 
-            _libso.openLibso(pluginPath.string());
+            try {
+                _libso.openLibso(pluginPath.string());
 
-            std::string creator = "create_" + pluginName;
+                std::string creator = "create_" + pluginName;
 
-            using func_t = IScene *(*)();
-            func_t Func = _libso.tryGetFuncFromLibso<func_t>(creator);
+                using func_t = IScene *(*)();
 
-            if (!Func)
-                continue;
+                func_t Func =
+                    _libso.tryGetFuncFromLibso<func_t>(creator);
 
-            _scenesCreator[pluginName] = Func;
+                if (!Func) {
+                    continue;
+                }
+
+                _scenesCreator[pluginName] = Func;
+
+                // std::cout << "[INFO] Scene plugin loaded: "
+                    // << pluginName << std::endl;
+
+            } catch (const Utils::Libso::LibsoError& e) {
+                std::cerr << "[WARNING] Skipping library: "
+                    << pluginPath.filename().string()
+                    << " (" << e.what() << ")"
+                    << std::endl;
+            }
         }
-    } catch (const std::exception &e) {
-        std::cout << e.what() << std::endl;
+    } catch (const std::exception& e) {
+        std::cerr << "[ERROR] Failed to scan scene plugins: "
+            << e.what() << std::endl;
+
         throw Utils::Error(Utils::ErrorType::UNKNOWN);
     }
 }
